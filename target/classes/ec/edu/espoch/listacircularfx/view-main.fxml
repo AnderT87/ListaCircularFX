@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+
+
+<BorderPane prefHeight="420.0" prefWidth="720.0"
+            xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ec.edu.espoch.listacircularfx.controller.ListaCircularController">
+
+    <!-- ===== TOP ===== -->
+    <top>
+        <VBox alignment="CENTER" spacing="14"
+              style="-fx-padding: 20;
+                     -fx-background-color: linear-gradient(to bottom, #F5F7FA, #E4E9F0);">
+
+            <!-- TÍTULO -->
+            <Label text="Lista Circular Simple"
+                   style="-fx-font-size: 22px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #2D2D2D;" />
+
+            <!-- CONTROLES -->
+            <HBox alignment="CENTER" spacing="10">
+
+                <TextField fx:id="txtValue"
+                           prefWidth="130"
+                           promptText="Valor"
+                           style="-fx-font-size: 13px;" />
+
+                <Button text="INSERTAR INICIO"
+                        onAction="#insertarInicio"
+                        style="-fx-background-color: #2D64E0;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;" />
+
+                <Button text="INSERTAR FINAL"
+                        onAction="#insertarFinal"
+                        style="-fx-background-color: #2D64E0;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;" />
+
+                <Button text="ELIMINAR INICIO"
+                        onAction="#eliminarInicio"
+                        style="-fx-background-color: #D9534F;
+                               -fx-text-fill: white;" />
+
+                <Button text="ELIMINAR FINAL"
+                        onAction="#eliminarFinal"
+                        style="-fx-background-color: #D9534F;
+                               -fx-text-fill: white;" />
+
+                <Button text="BUSCAR"
+                        onAction="#buscar"
+                        style="-fx-background-color: #6C757D;
+                               -fx-text-fill: white;" />
+
+                <Button text="MOSTRAR"
+                        onAction="#actualizarVista"
+                        style="-fx-background-color: #20A39E;
+                               -fx-text-fill: white;" />
+
+            </HBox>
+
+            <!-- ESTADO -->
+            <HBox alignment="CENTER" spacing="6">
+                <Label text="Estado:"
+                       style="-fx-font-weight: bold;" />
+                <Label fx:id="lblEstado"
+                       text="Lista vacía"
+                       style="-fx-text-fill: #333333;" />
+            </HBox>
+
+            <!-- CANVAS -->
+            <ScrollPane prefHeight="220"
+                        fitToWidth="true"
+                        style="-fx-background-color: transparent;">
+
+                <content>
+                    <StackPane fx:id="canvasHolder"
+                               prefHeight="200"
+                               prefWidth="650"
+                               style="-fx-background-color: white;
+                                      -fx-border-color: #CFCFCF;
+                                      -fx-border-radius: 6;
+                                      -fx-background-radius: 6;" />
+                </content>
+
+            </ScrollPane>
+
+        </VBox>
+    </top>
+
+</BorderPane>
+
